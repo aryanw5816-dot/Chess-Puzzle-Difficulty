@@ -46,7 +46,8 @@ Add `--sample 50000` to steps 4 and 5 for a quick trial run.
 | Gradient boosting | 276.0 | 0.597 |
 | PyTorch MLP | 274.2 | 0.597 |
 
-Top features: [paste from step 4 output / `feature_importance.png`]
+Top features: <img width="1050" height="750" alt="image" src="https://github.com/user-attachments/assets/34df8399-ee77-4921-9455-bc6a337c03b4" />
+
 
 ## Limitations
 - Theme tags come from the solution itself.
