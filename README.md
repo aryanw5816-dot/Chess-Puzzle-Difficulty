@@ -4,7 +4,7 @@ Predict a Lichess puzzle's difficulty rating from its position, solution, and th
 using SQL (SQLite), scikit-learn, and PyTorch.
 
 **Data:** Lichess open puzzle database (https://database.lichess.org/#puzzles), CC0.
-Sample of **[N]** puzzles drawn at random with a fixed seed.
+Sample of **300,000** puzzles drawn at random with a fixed seed.
 
 ## Pipeline
 | Step | Script | What it does |
@@ -37,19 +37,18 @@ Add `--sample 50000` to steps 4 and 5 for a quick trial run.
 - **Length tags** (`short`, `long`, ...) are dropped because they only re-encode solution length.
 
 ## Results
-*(Fill in with your real numbers from `results.json` after running.)*
 
 | Model | Test MAE | Test R² |
 |---|---|---|
-| Mean baseline | [ ] | [ ] |
-| Ridge | [ ] | [ ] |
-| Random forest | [ ] | [ ] |
-| Gradient boosting | [ ] | [ ] |
-| PyTorch MLP | [ ] | [ ] |
+| Mean baseline | 454.7 |0.000 |
+| Ridge | 304.5 | 0.517 |
+| Random forest | 276.8 | 0.591 |
+| Gradient boosting | 276.0 | 0.597 |
+| PyTorch MLP | 274.2 | 0.597 |
 
 Top features: [paste from step 4 output / `feature_importance.png`]
 
 ## Limitations
-*(Write 2-3 honest sentences. Ideas: static features cannot capture how hard a tactic is to
-*see*; theme tags are themselves derived from the solution; the MLP may not beat tree models
-on tabular data; the sample is random but not stratified by rating.)*
+- Theme tags come from the solution itself.
+- Used 300,000 of about 6 million puzzles.
+- About 40% of the variance is unexplained.
