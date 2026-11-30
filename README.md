@@ -25,16 +25,6 @@ python 03_build_features.py
 python 04_sklearn_models.py
 python 05_pytorch_mlp.py
 ```
-Add `--sample 50000` to steps 4 and 5 for a quick trial run.
-
-## Design decisions
-- **No leakage:** `popularity`, `nb_plays`, and `rating_deviation` are excluded because they
-  are measured from how players performed on the puzzle. (See the NTILE query in step 2.)
-- **Features are from the solver's perspective:** the first move in the data is the
-  opponent's, so the board is advanced one move before counting pieces ("mine" vs "theirs").
-- **Same split for every model** (70/15/15, fixed seed). Scaling statistics for the MLP come
-  from the training set only. The test set is touched once per model.
-- **Length tags** (`short`, `long`, ...) are dropped because they only re-encode solution length.
 
 ## Results
 
